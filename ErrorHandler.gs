@@ -1,0 +1,1 @@
+function logSystem(id,action,component,status,details,provider,error){const p=PropertiesService.getScriptProperties(),sid=p.getProperty('SPREADSHEET_ID');if(!sid)return;try{SpreadsheetApp.openById(sid).getSheetByName(SHEETS.LOGS).appendRow([new Date(),id||'',action,component,status,details||'',provider||'',error||''])}catch(e){console.error('Logging failed: '+e.message)}}

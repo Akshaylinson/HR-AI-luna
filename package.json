@@ -1,0 +1,12 @@
+{
+  "name": "hr-cv-screening-apps-script",
+  "private": true,
+  "scripts": {
+    "push": "clasp push",
+    "deploy": "clasp push && clasp deployments"
+  },
+  "devDependencies": {
+    "@google/clasp": "^3.0.0",
+    "googleapis": "^150.0.0"
+  }
+}

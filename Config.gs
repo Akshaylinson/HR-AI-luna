@@ -1,0 +1,11 @@
+const SHEETS={APPLICATIONS:'Applications',JOBS:'Job Descriptions',TEMPLATES:'Email Templates',LOGS:'System Logs'};
+const APPLICATION_HEADERS=['Application ID','Submitted At','Candidate Name','Email','Position','Phone','Experience Years','Education','Key Skills','AI Score','Strengths','Missing Requirements','AI Category','AI Reason','CV File ID','CV Link','Extraction Method','Extraction Status','Duplicate Status','Processing Status','Error Message','HR Decision','Email Status','Email Decision Sent','Email Sent At','AI Provider Used','AI Model Used'];
+const JOB_HEADERS=['Position','Experience Requirements','Education Requirements','Mandatory Skills','Preferred Skills','Additional Instructions','Active Status'];
+const TEMPLATE_HEADERS=['Decision','Subject','Email Body','Active Status'];
+const LOG_HEADERS=['Timestamp','Application ID','Action','Component','Status','Details','Provider','Error Details'];
+const COL={ID:1,SUBMITTED:2,NAME:3,EMAIL:4,POSITION:5,PHONE:6,EXPERIENCE:7,EDUCATION:8,SKILLS:9,SCORE:10,STRENGTHS:11,MISSING:12,CATEGORY:13,REASON:14,CV_ID:15,CV_LINK:16,EXTRACT_METHOD:17,EXTRACT_STATUS:18,DUPLICATE:19,STATUS:20,ERROR:21,DECISION:22,EMAIL_STATUS:23,EMAIL_DECISION:24,EMAIL_SENT_AT:25,PROVIDER:26,MODEL:27};
+const FORM_FIELDS={NAME:'Candidate Full Name',EMAIL:'Email Address',POSITION:'Position Applied For',CV:'CV Upload'};
+const DECISIONS=['Pending','Shortlist','Reject','Request Info'];
+const CATEGORIES=['Highly Suitable','Suitable','Not Suitable'];
+const STATUS={PENDING:'Pending',PROCESSING:'Processing',COMPLETED:'Completed',ERROR:'Error',DUPLICATE:'Duplicate',AI_ERROR:'AI_PROCESSING_ERROR'};
+const RUBRIC={experience:25,mandatory:35,education:15,evidence:15,preferred:10};

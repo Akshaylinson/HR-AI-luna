@@ -1,0 +1,11 @@
+# credentials and user data
+.env
+.clasp.json
+.clasprc.json
+*.token
+candidate-data/
+# local/editor files
+.DS_Store
+node_modules/
+
+HR_CV_Screening_AppsScript.zip

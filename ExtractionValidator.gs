@@ -1,0 +1,2 @@
+function extractionSuccess(type,method,text){const clean=String(text||'').replace(/\u0000/g,'').replace(/[ \t]+/g,' ').trim();return {success:true,text:clean,fileType:type,method:method,characterCount:clean.length,error:null}}
+function extractionFailure(type,error){return {success:false,text:'',fileType:type||'UNKNOWN',method:'ALL_METHODS_FAILED',characterCount:0,error:error||'Unable to extract readable document text'}}

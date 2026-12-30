@@ -1,0 +1,1 @@
+function categoryForScore(score){const p=PropertiesService.getScriptProperties();return score>=Number(p.getProperty('SCORE_HIGH_THRESHOLD')||80)?'Highly Suitable':score>=Number(p.getProperty('SCORE_SUITABLE_THRESHOLD')||55)?'Suitable':'Not Suitable'}
