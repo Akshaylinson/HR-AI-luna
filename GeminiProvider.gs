@@ -1,7 +1,7 @@
 function callGemini(cvText, position, job) {
   const props = PropertiesService.getScriptProperties();
   const key = props.getProperty('GEMINI_API_KEY');
-  const model = props.getProperty('GEMINI_MODEL') || 'gemini-2.0-flash';
+  const model = props.getProperty('GEMINI_MODEL') || 'gemini-3.8-flash';
   if (!key) throw new Error('GEMINI_API_KEY is not configured');
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
   const response = UrlFetchApp.fetch(url, {
