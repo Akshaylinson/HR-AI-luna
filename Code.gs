@@ -70,10 +70,57 @@ function setupJobDescriptions(ss) {
 }
 function setupEmailTemplates(ss) {
   const sh = ss.getSheetByName(SHEETS.TEMPLATES); if (sh.getLastRow() > 1) return sh;
+  const base = (headerColor, headerText, body) => `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#f4f6f9;font-family:Arial,sans-serif">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f9;padding:30px 0">
+<tr><td align="center">
+<table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
+<tr><td style="background:${headerColor};padding:28px 40px">
+  <h1 style="margin:0;color:#ffffff;font-size:20px;font-weight:600">${headerText}</h1>
+  <p style="margin:6px 0 0;color:rgba(255,255,255,0.85);font-size:13px">HR Recruitment Team</p>
+</td></tr>
+<tr><td style="padding:36px 40px">${body}</td></tr>
+<tr><td style="background:#f8f9fa;padding:20px 40px;border-top:1px solid #e9ecef">
+  <p style="margin:0;font-size:12px;color:#6c757d">This is an automated notification from our recruitment system. Please do not reply directly to this email.</p>
+  <p style="margin:6px 0 0;font-size:12px;color:#6c757d">Reference: {{app_id}}</p>
+</td></tr>
+</table>
+</td></tr></table>
+</body></html>`;
+
+  const shortlistBody = `
+<p style="margin:0 0 16px;font-size:15px;color:#212529">Dear <strong>{{candidate_name}}</strong>,</p>
+<p style="margin:0 0 16px;font-size:15px;color:#212529">We are delighted to inform you that, following a thorough review of your application, you have been <strong>shortlisted</strong> for the position of <strong>{{position}}</strong>.</p>
+<div style="background:#e8f5e9;border-left:4px solid #2e7d32;padding:14px 18px;margin:20px 0;border-radius:0 4px 4px 0">
+  <p style="margin:0;font-size:14px;color:#1b5e20"><strong>Next Steps:</strong> A member of our HR team will be in touch with you shortly to schedule an interview and provide further details about the selection process.</p>
+</div>
+<p style="margin:0 0 16px;font-size:15px;color:#212529">We encourage you to review the role requirements and prepare accordingly. Should you have any questions in the meantime, please feel free to reach out.</p>
+<p style="margin:24px 0 4px;font-size:15px;color:#212529">We look forward to speaking with you.</p>
+<p style="margin:0;font-size:15px;color:#212529">Warm regards,<br><strong>HR Recruitment Team</strong></p>`;
+
+  const rejectBody = `
+<p style="margin:0 0 16px;font-size:15px;color:#212529">Dear <strong>{{candidate_name}}</strong>,</p>
+<p style="margin:0 0 16px;font-size:15px;color:#212529">Thank you for your interest in the <strong>{{position}}</strong> role and for taking the time to submit your application.</p>
+<p style="margin:0 0 16px;font-size:15px;color:#212529">After careful consideration of your profile against our current requirements, we regret to inform you that we will not be moving forward with your application at this stage.</p>
+<div style="background:#fff3e0;border-left:4px solid #e65100;padding:14px 18px;margin:20px 0;border-radius:0 4px 4px 0">
+  <p style="margin:0;font-size:14px;color:#bf360c">This decision is not a reflection of your overall capabilities. We receive a high volume of applications and must select candidates whose experience most closely matches our immediate needs.</p>
+</div>
+<p style="margin:0 0 16px;font-size:15px;color:#212529">We wish you every success in your job search and future career endeavours. We encourage you to apply for future openings that match your profile.</p>
+<p style="margin:24px 0 4px;font-size:15px;color:#212529">Kind regards,<br><strong>HR Recruitment Team</strong></p>`;
+
+  const requestBody = `
+<p style="margin:0 0 16px;font-size:15px;color:#212529">Dear <strong>{{candidate_name}}</strong>,</p>
+<p style="margin:0 0 16px;font-size:15px;color:#212529">Thank you for applying for the <strong>{{position}}</strong> position. We have reviewed your application and are pleased with your profile.</p>
+<div style="background:#e3f2fd;border-left:4px solid #1565c0;padding:14px 18px;margin:20px 0;border-radius:0 4px 4px 0">
+  <p style="margin:0 0 8px;font-size:14px;color:#0d47a1"><strong>Action Required:</strong> To proceed with your application, we kindly request some additional information.</p>
+  <p style="margin:0;font-size:14px;color:#0d47a1">Please reply to this email with the requested details at your earliest convenience so we can continue the evaluation process without delay.</p>
+</div>
+<p style="margin:0 0 16px;font-size:15px;color:#212529">We appreciate your prompt response and look forward to learning more about your experience.</p>
+<p style="margin:24px 0 4px;font-size:15px;color:#212529">Best regards,<br><strong>HR Recruitment Team</strong></p>`;
+
   sh.getRange(2,1,3,4).setValues([
-    ['Shortlist','Update on your {{position}} application','Hello {{candidate_name}},\n\nWe are pleased to let you know that we would like to move forward with your application for {{position}}. Our team will contact you with next steps.\n\nRegards,\nHR Team','Active'],
-    ['Reject','Update on your {{position}} application','Hello {{candidate_name}},\n\nThank you for applying for {{position}}. After review, we will not be moving forward with your application at this time.\n\nRegards,\nHR Team','Active'],
-    ['Request Info','More information about your {{position}} application','Hello {{candidate_name}},\n\nWe are reviewing your application for {{position}} and would appreciate some additional information. Please reply to this email.\n\nRegards,\nHR Team','Active']
+    ['Shortlist', 'Congratulations — You Have Been Shortlisted for {{position}}', base('#2e7d32','Application Update — {{position}}',shortlistBody), 'Active'],
+    ['Reject',   'Update Regarding Your Application for {{position}}',           base('#c62828','Application Update — {{position}}',rejectBody),    'Active'],
+    ['Request Info', 'Additional Information Required — {{position}} Application', base('#1565c0','Application Update — {{position}}',requestBody), 'Active']
   ]); return sh;
 }
 function setupSystemLogs(ss) { return ss.getSheetByName(SHEETS.LOGS); }
