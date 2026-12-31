@@ -29,6 +29,7 @@ function setupSpreadsheet() {
   ensureSheet(ss, SHEETS.JOBS, JOB_HEADERS);
   ensureSheet(ss, SHEETS.TEMPLATES, TEMPLATE_HEADERS);
   ensureSheet(ss, SHEETS.LOGS, LOG_HEADERS);
+  if (!ss.getSheetByName(SHEETS.ANALYTICS)) ss.insertSheet(SHEETS.ANALYTICS);
   return ss;
 }
 
@@ -143,7 +144,7 @@ function showProjectLinks() {
   const links={formEditor:p.getProperty('FORM_EDIT_URL'),formRespondent:p.getProperty('FORM_RESPONDER_URL'),spreadsheet:p.getProperty('SPREADSHEET_URL')||(sid?'https://docs.google.com/spreadsheets/d/'+sid+'/edit':''),driveFolder:p.getProperty('PROJECT_FOLDER_URL')||(pid?'https://drive.google.com/drive/folders/'+pid:''),cvFolder:p.getProperty('CV_FOLDER_URL')||(cid?'https://drive.google.com/drive/folders/'+cid:''),appsScript:p.getProperty('SCRIPT_URL')||('https://script.google.com/home/projects/'+ScriptApp.getScriptId()+'/edit')};
   Logger.log(JSON.stringify(links,null,2)); try {SpreadsheetApp.getUi().alert('Project resources',JSON.stringify(links,null,2),SpreadsheetApp.getUi().ButtonSet.OK)} catch(e) {} return links;
 }
-function onOpen(){try{SpreadsheetApp.getUi().createMenu('CV Screening').addItem('Show project links','showProjectLinks').addItem('Process pending applications','processPendingApplications').addToUi()}catch(e){}}
+function onOpen(){try{SpreadsheetApp.getUi().createMenu('CV Screening').addItem('Show project links','showProjectLinks').addItem('Process pending applications','processPendingApplications').addItem('Refresh Analytics','refreshAnalytics').addToUi()}catch(e){}}
 
 /** Called by deploy-config.mjs through a deployed Apps Script API executable. */
 function configureSecretProperties(values) {

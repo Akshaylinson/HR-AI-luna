@@ -1,4 +1,4 @@
-const SHEETS={APPLICATIONS:'Applications',JOBS:'Job Descriptions',TEMPLATES:'Email Templates',LOGS:'System Logs'};
+const SHEETS={APPLICATIONS:'Applications',JOBS:'Job Descriptions',TEMPLATES:'Email Templates',LOGS:'System Logs',ANALYTICS:'Analytics'};
 const APPLICATION_HEADERS=['Application ID','Submitted At','Candidate Name','Email','Position','Phone','Experience Years','Education','Key Skills','AI Score','Strengths','Missing Requirements','AI Category','AI Reason','CV File ID','CV Link','Extraction Method','Extraction Status','Duplicate Status','Processing Status','Error Message','HR Decision','Email Status','Email Decision Sent','Email Sent At','AI Provider Used','AI Model Used'];
 const JOB_HEADERS=['Position','Experience Requirements','Education Requirements','Mandatory Skills','Preferred Skills','Additional Instructions','Active Status'];
 const TEMPLATE_HEADERS=['Decision','Subject','Email Body','Active Status'];
