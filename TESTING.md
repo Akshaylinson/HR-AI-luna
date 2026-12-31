@@ -1,6 +1,18 @@
 # Test checklist and status
 
-Status at source-build stage: **not run against Google Workspace**. The source checkout has no Apps Script project ID, OAuth session, provider keys, upload form, or candidate-owned test inbox. Do not treat this as a passed end-to-end report.
+## Automated local checks
+
+Run `npm test` from the project root. The Node test suite loads the Apps Script source in a mocked runtime; it does not call Google services, AI providers, or Gmail.
+
+Latest local result: **17 tests passed**. Coverage includes source/manifest consistency, form field parsing, input normalization and spreadsheet-formula neutralization, Drive ID/file type handling, AI response validation and provider retry/fallback rules, CV extraction fallback routing, duplicate detection, position/score sorting, new-row schema and decision validation, application completion/error paths, queue limits, HTML email escaping and duplicate-send reservations, HR decision and Analytics checkbox trigger paths, and a mocked dashboard refresh/layout check.
+
+Additional fixture checks: all three DOCX fixtures pass ZIP integrity checks and their `word/document.xml` files parse as XML. All three PDF fixtures are readable one-page PDFs and `pdftotext` extracts more than the app's minimum usable-text threshold. These local checks do not exercise Google Drive conversion/OCR or the Apps Script DOCX XML runtime.
+
+Security check: `npm audit --omit=dev` reports no runtime dependency vulnerabilities. Full `npm audit` reports 2 moderate findings in transitive `glob`/`minimatch` and 2 high findings in `zod` used by `@google/clasp` (development tooling only). `npm audit fix` cannot resolve them without the audit tool's suggested major downgrade of clasp from 3.x to 2.5.0, so that breaking downgrade was not applied. Recheck the dependency tree before the next toolchain upgrade.
+
+## Live Google Workspace checklist
+
+Live end-to-end checks are **not run** as part of the local suite. They require a controlled test spreadsheet/form, authorized Drive and Forms access, provider credentials, and a test inbox. Do not treat mocked checks as a live integration report. Use fictional candidates and inboxes owned by the tester:
 
 After setup, use fictional candidates and inboxes owned by the developer. Validate:
 
@@ -16,11 +28,3 @@ After setup, use fictional candidates and inboxes owned by the developer. Valida
 - [ ] Confirm sorting preserves all Application IDs and decision validation.
 
 Record actual results, date, provider/model, and failure details here after running the live checklist.
-
-## Source build checks performed
-
-- Passed: Node.js syntax check across all `.gs` files concatenated as one Apps Script V8 source.
-- Passed: Node.js syntax check for `deploy-config.mjs`.
-- Passed: JSON parse check for `appsscript.json`.
-- Generated: six fictional CV fixtures (three PDF, three DOCX).
-- Not run: Drive conversion/OCR, Google Form response triggers, Gemini/OpenRouter requests, and Gmail delivery. Those require a live Apps Script project, authorized Google account, API credentials, manually added upload question, and a developer-owned test mailbox.

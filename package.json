@@ -2,6 +2,7 @@
   "name": "hr-cv-screening-apps-script",
   "private": true,
   "scripts": {
+    "test": "node --test",
     "push": "clasp push",
     "deploy": "clasp push && clasp deployments"
   },

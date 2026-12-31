@@ -11,5 +11,12 @@ function applySystemRowColor(sheetRow,color){const sh=applicationSheet(),rowRang
 function colorApplicationRow(sheetRow,category){const color=ROW_COLORS[category];if(color)applySystemRowColor(sheetRow,color)}
 function colorRowHRDecided(sheetRow){applySystemRowColor(sheetRow,HR_DECIDED_COLOR)}
 function recolorAllApplicationRows(){const sh=applicationSheet(),last=sh.getLastRow();if(last<2)return;const vals=sh.getRange(2,1,last-1,APPLICATION_HEADERS.length).getValues();for(let i=0;i<vals.length;i++){const decision=String(vals[i][COL.DECISION-1]||''),category=String(vals[i][COL.CATEGORY-1]||'');if(decision&&decision!=='Pending'){colorRowHRDecided(i+2);}else if(category){colorApplicationRow(i+2,category);}}}
-function sortApplications(){const sh=applicationSheet();if(sh.getLastRow()>2){sh.getRange(2,1,sh.getLastRow()-1,APPLICATION_HEADERS.length).sort([{column:COL.SUBMITTED,ascending:false}]);recolorAllApplicationRows()}}
+function sortApplications(){
+  const sh=applicationSheet();
+  if(sh.getLastRow()>2){
+    sh.getRange(2,1,sh.getLastRow()-1,APPLICATION_HEADERS.length)
+      .sort([{column:COL.POSITION,ascending:true},{column:COL.SCORE,ascending:false}]);
+    recolorAllApplicationRows();
+  }
+}
 function getJobDescription(position){const sh=SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID')).getSheetByName(SHEETS.JOBS),v=sh.getDataRange().getValues(),target=normalizePosition(position);for(let i=1;i<v.length;i++)if(normalizePosition(v[i][0])===target&&String(v[i][6]).toLowerCase()==='active')return {position:v[i][0],experience:v[i][1],education:v[i][2],mandatory_skills:v[i][3],preferred_skills:v[i][4],instructions:v[i][5]};return null}

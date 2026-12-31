@@ -34,7 +34,7 @@ Add provider keys in Apps Script **Project Settings → Script Properties**. For
 
 ### Form upload manual step
 
-The Apps Script Forms API has no supported method to add a file-upload question. Open the form editor link logged by setup, add a **File upload** question titled exactly `CV Upload`, restrict file types to **PDF** and **DOCX**, and choose file count/size. Google Forms requires candidate Google sign-in for file upload. The response destination and trigger are already configured. Verify the response column title stays `CV Upload`.
+The Apps Script Forms API has no supported method to add a file-upload question. Open the form editor link logged by setup, add a **File upload** question titled exactly `Upload Your Updated Resume`, restrict file types to **PDF** and **DOCX**, and choose file count/size. Google Forms requires candidate Google sign-in for file upload. The response destination and trigger are already configured. Keep the response column title identical to `Upload Your Updated Resume` so the trigger can read the uploaded file reference.
 
 ### Initial permissions and links
 

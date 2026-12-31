@@ -21,7 +21,7 @@ function evaluateCv(cvText, position, job) {
       }
       break;
     }
-    if (!isTransientProviderError(last) && String(last).indexOf('Invalid AI JSON') !== 0) break;
+    if (!isTransientProviderError(last)) break;
   }
   return {success: false, provider: '', model: '', data: null, error: last};
 }
